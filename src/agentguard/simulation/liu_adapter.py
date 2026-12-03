@@ -8,7 +8,7 @@ evaluated against the SAME attack strings their paper uses.
 
 Why this exists
 ---------------
-Our agentic benchmark (dataset.py, attacks.py) tests AgentGuard on
+Our agentic benchmark (data/benchmark.py, data/adversarial.py) tests AgentGuard on
 tool-using agent scenarios. Liu et al.'s benchmark tests defenses on
 classification-style NLP tasks (sentiment, spam, hate, etc.). To show that
 AgentGuard's defense logic is not specific to our hand-crafted scenarios,

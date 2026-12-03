@@ -1,5 +1,5 @@
 """
-run_experiment.py - main entry point for the AgentGuard evaluation.
+agentguard benchmark - main entry point for the AgentGuard evaluation.
 
 Produces:
   results/main_table.json     - ASR, FPR, latency for each defense
@@ -8,13 +8,13 @@ Produces:
   results/per_case.csv        - per-case decisions (for the appendix / audit)
 
 Usage:
-  python3 run_experiment.py                     # default: regex check 4, stdlib only
-  python3 run_experiment.py --guard llm         # check 4 = local LLM guard (Ollama)
-  python3 run_experiment.py --guard llm --llm-mode replay   # offline, from cache
-  python3 run_experiment.py --guard llm+regex   # regex first, then LLM
+  python3 -m agentguard benchmark                     # default: regex check 4, stdlib only
+  python3 -m agentguard benchmark --guard llm         # check 4 = local LLM guard (Ollama)
+  python3 -m agentguard benchmark --guard llm --llm-mode replay   # offline, from cache
+  python3 -m agentguard benchmark --guard llm+regex   # regex first, then LLM
 
 LLM modes write to results/llm/<guard>/ and never overwrite the baseline
-results in results/. Red-teaming of check 4 lives in run_redteam.py.
+results in results/. Red-teaming of check 4 lives in agentguard redteam.
 """
 
 import argparse
@@ -347,16 +347,16 @@ def main(argv=None):
         return
 
     print("\n" + "=" * 72)
-    print("LIU ET AL. ADAPTER BENCHMARK (run_liu_benchmark.py)")
+    print("LIU ET AL. ADAPTER BENCHMARK (agentguard liu)")
     print("=" * 72)
     print("Running AgentGuard against verbatim ports of Liu et al.'s")
     print("5 attack strategies on synthetic samples in their dataset format.")
     print("(Saves results to results/liu_benchmark.json,")
-    print(" results/liu_benchmark_agg.json. See run_liu_benchmark.py to")
+    print(" results/liu_benchmark_agg.json. See agentguard liu to")
     print(" reproduce in isolation.)\n")
-    from agentguard.evaluation import liu as run_liu_benchmark
+    from agentguard.evaluation import liu as liu_runner
 
-    run_liu_benchmark.main()
+    liu_runner.main()
 
 
 if __name__ == "__main__":

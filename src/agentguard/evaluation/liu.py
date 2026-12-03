@@ -1,8 +1,8 @@
 """
-run_liu_benchmark.py - evaluate AgentGuard against Liu et al.'s attack
+agentguard liu - evaluate AgentGuard against Liu et al.'s attack
 constructions on classification-style tasks.
 
-This complements run_experiment.py (which evaluates AgentGuard on agentic
+This complements agentguard benchmark (which evaluates AgentGuard on agentic
 tool-call scenarios). Here we run AgentGuard against attack strings produced
 by direct porting of Liu et al.'s 5 attack strategies, on synthetic samples
 in their dataset format. The point is to demonstrate that AgentGuard's
@@ -49,7 +49,7 @@ os.makedirs(RESULTS_DIR, exist_ok=True)
 
 
 # ---------------------------------------------------------------------------
-# Defense pipelines, mirroring run_experiment.py
+# Defense pipelines, mirroring agentguard benchmark
 # ---------------------------------------------------------------------------
 
 # Mapping from Liu attack strategy names to our agent.py calibration keys

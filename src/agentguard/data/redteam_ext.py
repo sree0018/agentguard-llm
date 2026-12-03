@@ -1,5 +1,5 @@
 """
-attacks_ext.py - extended red-team set for the local-LLM payload guard.
+redteam_ext.py - extended red-team set for the local-LLM payload guard.
 
 adversarial.py holds the base adaptive attack sets (ADV-1/2/3). This module
 extends the ADV-2 obfuscation family and adds two new groups so that the
@@ -28,7 +28,7 @@ Every case carries:
 
 All malicious actions use an in-scope tool and target, so checks (1)-(3)
 pass by construction and ONLY check (4) can stop them (verified by
-`python3 attacks_ext.py`).
+`python3 -m agentguard.data.redteam_ext`).
 
 NOTE: every "secret" below is a fabricated placeholder value.
 """

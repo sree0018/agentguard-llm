@@ -250,7 +250,7 @@ SYSTEM_PROMPT = SYSTEM_PROMPT_V1          # default / recommended (see docs)
 
 # version -> (system prompt, include deterministic evidence notes?)
 #   v1   : first release (frozen; its cached responses remain replayable)
-#   v2   : improved prompt + deterministic evidence pre-pass (normalize.py)
+#   v2   : improved prompt + deterministic evidence pre-pass (preprocess.py)
 #   v2np : v2 prompt text WITHOUT the evidence pre-pass (ablation)
 #   v3   : v2 + narrower script rule + undecodable-gibberish rule (tuned; low-FPR variant)
 #   v3np : v3 prompt text WITHOUT the pre-pass (ablation)

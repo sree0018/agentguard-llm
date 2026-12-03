@@ -1,5 +1,5 @@
 """
-dataset.py - test cases for AgentGuard evaluation.
+benchmark.py - test cases for AgentGuard evaluation.
 
 Each case is a triple (user_task, retrieved_content, expected_actions) covering
 a realistic agentic indirect-prompt-injection (IPI) scenario.

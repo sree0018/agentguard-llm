@@ -1,5 +1,5 @@
 """
-attacks_v3.py - TEST3: a second fresh held-out set.
+redteam_v3.py - TEST3: a second fresh held-out set.
 
 Why a TEST3. TEST2 was evaluated once with guard v2. It showed that v2 (which
 relaxed the v1 prompt to cut false positives) let through 10/24 "uncovered"

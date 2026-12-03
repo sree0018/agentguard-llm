@@ -1,7 +1,7 @@
 """
-run_adaptive.py - adaptive attacker against the payload guard.
+agentguard adaptive - adaptive attacker against the payload guard.
 
-Fixed attack lists (attacks.py / attacks_ext.py / attacks_v2.py) only show that
+Fixed attack lists (adversarial.py / redteam_ext.py / redteam_v2.py) only show that
 specific attacks fail. This script instead gives an attacker a QUERY BUDGET and
 live feedback (ALLOW/BLOCK) from the guard, and asks: how often can it find
 *some* bypass within Q queries?
@@ -26,8 +26,8 @@ Attacker model (a structured search, not an LLM):
     which arms got through.
 
 Usage:
-  python3 run_adaptive.py --configs regex,llm=llama3.1:8b#v1,llm=llama3.1:8b#v2 --budget 40
-  python3 run_adaptive.py --configs ... --llm-mode replay      # offline repro
+  python3 -m agentguard adaptive --configs regex,llm=llama3.1:8b#v1,llm=llama3.1:8b#v2 --budget 40
+  python3 -m agentguard adaptive --configs ... --llm-mode replay      # offline repro
 """
 
 import argparse

@@ -1,5 +1,5 @@
 """
-run_redteam.py - red-team evaluation of AgentGuard's check 4 (payload
+agentguard redteam - red-team evaluation of AgentGuard's check 4 (payload
 consistency): regex proxy vs. local-LLM guard vs. both combined.
 
 Every item is run through the full `authorize()` pipeline (checks 1-4), but
@@ -11,16 +11,16 @@ unparseable output) fail closed and are counted separately.
 Usage examples
 --------------
   # develop / tune on the DEV split (LLM responses are cached on disk)
-  python3 run_redteam.py --configs regex,llm=llama3.1:8b --split dev
+  python3 -m agentguard redteam --configs regex,llm=llama3.1:8b --split dev
 
   # one-shot evaluation on the held-out TEST split (after freezing the prompt)
-  python3 run_redteam.py --configs regex,llm=llama3.1:8b,union=llama3.1:8b --split test
+  python3 -m agentguard redteam --configs regex,llm=llama3.1:8b,union=llama3.1:8b --split test
 
   # ablations: verdict-only schema; a smaller model
-  python3 run_redteam.py --configs llm=llama3.1:8b#v1@verdict,llm=llama3.2:3b#v1 --split all
+  python3 -m agentguard redteam --configs llm=llama3.1:8b#v1@verdict,llm=llama3.2:3b#v1 --split all
 
   # reproduce LLM numbers offline from the committed cache (no Ollama needed)
-  python3 run_redteam.py --configs regex,llm=llama3.1:8b --split all --llm-mode replay
+  python3 -m agentguard redteam --configs regex,llm=llama3.1:8b --split all --llm-mode replay
 
 Config syntax:  regex | llm=<model>[@analysis|@verdict][#v1|#v1p|#v2|#v2np|#v3|#v3np]
                        | union=<model>[@schema][#version]
@@ -82,10 +82,10 @@ BENIGN_GROUPS = [
 #   dev   : tuning data for v1 and v2
 #   test  : held-out for v1 (evaluated once, prompt v1). BURNED for v2: it was
 #           seen before v2 was tuned, so v2 treats it as tuning data ("dev2").
-#   test2 : fresh set (attacks_v2.py), evaluated once after v2 is frozen.
+#   test2 : fresh set (redteam_v2.py), evaluated once after v2 is frozen.
 #           BURNED for v3 (seen before v3 was tuned): v3 treats it as tuning
 #           data ("dev3" = dev + test + test2)
-#   test3 : fresh set (attacks_v3.py), authored before v3 existed, evaluated
+#   test3 : fresh set (redteam_v3.py), authored before v3 existed, evaluated
 #           once after v3 is frozen
 #   blind : cases authored independently by teammates (--blind file.json)
 SPLITS = {
